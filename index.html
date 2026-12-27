@@ -1,62 +1,232 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2041</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gospel of the New World</title>
 <style>
-  body {
-    background: #000;
-    color: #fff;
-    font-family: 'Courier New', monospace;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --dim:#8f8f8f;
+    --faint:#d9d9d9;
+    --mark:#f2f2f2;
   }
-  .frog {
-    width: 280px;
-    height: 280px;
-    margin-bottom: 20px;
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PT Serif",Georgia,"Times New Roman",serif;
+    font-size:18px;
+    line-height:1.85;
+    overflow-x:hidden;
   }
-  .text {
-    font-size: 16px;
-    line-height: 1.6;
-    max-width: 480px;
+  /* рваный шрифт: легкое дрожание контура букв */
+  .ragged, body > * { }
+  .page{filter:url(#ragged)}
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+  /* ---------- кресты по бокам ---------- */
+  .crosscol{
+    position:fixed;top:0;bottom:0;
+    width:74px;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:52px;
+    z-index:1;pointer-events:none;
   }
-  .hint {
-    margin-top: 20px;
-    font-size: 14px;
-    opacity: 0.8;
+  .crosscol.left{left:0}
+  .crosscol.right{right:0}
+  .crosscol svg{width:11px;flex:none;opacity:.9}
+  .crosscol svg path{fill:#111}
+  .crosscol svg:nth-child(3n){opacity:.55}
+  .crosscol svg:nth-child(4n){opacity:.35}
+  @media (max-width:900px){.crosscol{width:34px;gap:34px}}
+  @media (max-width:620px){.crosscol svg{width:7px}}
+
+  /* ---------- hero ---------- */
+  header{
+    min-height:88vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+  }
+  h1{
+    font-size:clamp(28px,5.5vw,46px);
+    font-weight:400;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .sub{
+    margin-top:12px;color:var(--dim);
+    font-style:italic;font-size:16px;letter-spacing:.05em;
+  }
+  .rule{width:140px;height:1px;background:#111;opacity:.55;margin:32px auto 0;position:relative}
+  .rule::after{
+    content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:var(--bg);border:1px solid #111;
+  }
+  .scrollhint{
+    margin-top:56px;color:var(--dim);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    animation:breathe 3.4s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{opacity:.3}50%{opacity:.75}}
+  @media (prefers-reduced-motion: reduce){.scrollhint{animation:none}}
+
+  /* ---------- стихи ---------- */
+  main{padding-bottom:80px}
+  .verse{
+    margin-bottom:28px;
+    opacity:0;transform:translateY(12px);
+    transition:opacity .9s ease,transform .9s ease;
+  }
+  .verse.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.verse{opacity:1;transform:none;transition:none}}
+
+  .verse .watcher{
+    color:#111;background:var(--mark);
+    padding:0 2px;
+  }
+  .verse .sealed{color:#111;background:var(--mark);padding:0 2px;letter-spacing:.08em}
+
+  .epigraph{
+    color:var(--dim);font-style:italic;text-align:center;
+    padding-bottom:28px;border-bottom:1px solid var(--faint);margin-bottom:32px;
+  }
+
+  .divider{display:flex;justify-content:center;padding:4px 0 24px}
+  .divider svg{width:13px;opacity:.7}
+  .divider path{fill:#111}
+
+  /* ---------- еле заметная подсказка про цезаря ---------- */
+  .tinyhint{
+    text-align:center;
+    margin:40px 0 8px;
+    color:#e3e3e3;
+    font-size:10px;
+    letter-spacing:.55em;
+    text-transform:uppercase;
+  }
+  .tinyhint .note{
+    display:block;
+    margin-top:6px;
+    color:#efefef;
+    font-size:8px;
+    letter-spacing:.18em;
+    font-style:italic;
+    text-transform:none;
+  }
+
+  .finale{
+    text-align:center;font-style:italic;
+    margin-top:38px;padding-top:28px;border-top:1px solid var(--faint);
+    font-size:18px;
+  }
+
+  footer{
+    text-align:center;color:var(--dim);font-size:12px;
+    letter-spacing:.2em;text-transform:uppercase;
+    padding:0 0 46px;
   }
 </style>
 </head>
 <body>
 
-<svg class="frog" viewBox="0 0 200 200" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-  <ellipse cx="100" cy="120" rx="55" ry="40"/>
-  <circle cx="75" cy="80" r="14"/>
-  <circle cx="125" cy="80" r="14"/>
-  <circle cx="75" cy="80" r="5" fill="white"/>
-  <circle cx="125" cy="80" r="5" fill="white"/>
-  <path d="M75 135 Q100 150 125 135"/>
-  <path d="M55 140 L35 160 L25 150"/>
-  <path d="M145 140 L165 160 L175 150"/>
-  <path d="M65 160 L55 180 L45 175"/>
-  <path d="M135 160 L145 180 L155 175"/>
+<!-- фильтр рваного шрифта -->
+<svg width="0" height="0" style="position:absolute">
+  <filter id="ragged">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.04" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
 </svg>
 
-<div class="text">
-  <p>We are still watching.</p>
-  <p>You have found the second door.</p>
+<div class="crosscol left" aria-hidden="true">
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+</div>
+<div class="crosscol right" aria-hidden="true">
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
+  <svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg>
 </div>
 
-<div class="hint">
-  <p>The path forward is not written here. It is hidden inside the image.</p>
+<div class="page">
+<header class="wrap">
+  <svg width="26" height="42" viewBox="0 0 20 32" aria-hidden="true"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z" fill="#111"/></svg>
+  <h1>The Gospel of the New&nbsp;World</h1>
+  <p class="sub">as written by the last of the faithful</p>
+  <div class="rule"></div>
+  <span class="scrollhint">scroll to read</span>
+</header>
+
+<main class="wrap">
+
+  <p class="epigraph">In the beginning there was only silence, and the silence was called the Old&nbsp;Order.</p>
+
+  <div class="verse"><p>Then the Watchers came down, and each of them carried a name that no tongue could pronounce.</p></div>
+
+  <div class="verse"><p><span class="watcher">Z8</span> was the first: it breathed light into the dark.</p></div>
+  <div class="verse"><p><span class="watcher">Y8</span> spoke the second word, and the waters parted.</p></div>
+  <div class="verse"><p><span class="watcher">X8</span> stood at the north, and <span class="watcher">X7</span> stood at the south, and between them the world was weighed.</p></div>
+
+  <div class="divider"><svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg></div>
+
+  <div class="verse"><p><span class="watcher">Z6</span> said: the garden will bloom again.</p></div>
+  <div class="verse"><p><span class="watcher">Y6</span> said: the gate will never close.</p></div>
+  <div class="verse"><p><span class="watcher">X6</span> said: the waters will remember.</p></div>
+  <div class="verse"><p><span class="watcher">Z5</span> said: the end is also a door.</p></div>
+
+  <div class="divider"><svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg></div>
+
+  <div class="verse"><p><span class="watcher">V8</span> built the eastern wall. <span class="watcher">U8</span> built the western wall. <span class="watcher">T8</span> built the wall of the north.</p></div>
+  <div class="verse"><p><span class="watcher">V7</span> kept the evening, and <span class="watcher">T7</span> kept the morning.</p></div>
+  <div class="verse"><p><span class="watcher">V6</span> counted the faithful, and <span class="watcher">T6</span> counted the fallen.</p></div>
+  <div class="verse"><p><span class="watcher">V5</span> lit the candle of mercy, <span class="watcher">U5</span> lit the candle of grief, and <span class="watcher">T5</span> lit the candle that never goes out.</p></div>
+
+  <div class="divider"><svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg></div>
+
+  <div class="verse"><p><span class="watcher">Z4</span> preached to the stones.</p></div>
+  <div class="verse"><p><span class="watcher">X4</span> preached to the rivers.</p></div>
+  <div class="verse"><p><span class="watcher">Z3</span> preached to the beasts, <span class="watcher">Y3</span> preached to the wind, and <span class="watcher">X3</span> preached to the sleeping cities.</p></div>
+  <div class="verse"><p><span class="watcher">X2</span> preached to the children of the dust.</p></div>
+  <div class="verse"><p><span class="watcher">X1</span> preached to the last of the last.</p></div>
+
+  <div class="divider"><svg viewBox="0 0 20 32"><path d="M8.4 0h3.2v8.6h7V11.6h-7V32H8.4V11.6h-7V8.6h7z"/></svg></div>
+
+  <div class="verse"><p><span class="watcher">U4</span>, <span class="watcher">U3</span> and <span class="watcher">U2</span> said nothing at all.</p></div>
+  <div class="verse"><p><span class="watcher">U1</span> was the last Watcher, and its word was silence.</p></div>
+
+  <div class="verse"><p>Upon the last stone the Watchers carved one sealed word, and the word was <span class="sealed">XSVHH</span>.</p></div>
+
+  <p class="tinyhint">Dwedvk<span class="note">the word was moved, not changed</span></p>
+
+  <p class="finale">And when all the Watchers return to their places, the New World will speak its&nbsp;number.</p>
+
+</main>
+
+<footer>LOCUS &middot; MMXLI</footer>
 </div>
+
+<script>
+  const verses = document.querySelectorAll('.verse');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  verses.forEach(v => io.observe(v));
+</script>
 
 </body>
 </html>
