@@ -22,13 +22,11 @@
     line-height:1.85;
     overflow-x:hidden;
   }
-  /* рваный шрифт: легкое дрожание контура букв */
   .ragged, body > * { }
   .page{filter:url(#ragged)}
 
   .wrap{max-width:680px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
 
-  /* ---------- кресты по бокам ---------- */
   .crosscol{
     position:fixed;top:0;bottom:0;
     width:74px;
@@ -46,7 +44,6 @@
   @media (max-width:900px){.crosscol{width:34px;gap:34px}}
   @media (max-width:620px){.crosscol svg{width:7px}}
 
-  /* ---------- hero ---------- */
   header{
     min-height:88vh;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -75,7 +72,6 @@
   @keyframes breathe{0%,100%{opacity:.3}50%{opacity:.75}}
   @media (prefers-reduced-motion: reduce){.scrollhint{animation:none}}
 
-  /* ---------- стихи ---------- */
   main{padding-bottom:80px}
   .verse{
     margin-bottom:28px;
@@ -100,7 +96,6 @@
   .divider svg{width:13px;opacity:.7}
   .divider path{fill:#111}
 
-  /* ---------- еле заметная подсказка про цезаря ---------- */
   .tinyhint{
     text-align:center;
     margin:40px 0 8px;
@@ -134,7 +129,6 @@
 </head>
 <body>
 
-<!-- фильтр рваного шрифта -->
 <svg width="0" height="0" style="position:absolute">
   <filter id="ragged">
     <feTurbulence type="fractalNoise" baseFrequency="0.02 0.04" numOctaves="2" seed="7" result="noise"/>
